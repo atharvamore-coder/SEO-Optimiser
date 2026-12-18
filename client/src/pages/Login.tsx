@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 
@@ -13,7 +12,6 @@ export default function Login({ mode }: LoginProps) {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const isRegister = mode === "register";
@@ -21,16 +19,9 @@ export default function Login({ mode }: LoginProps) {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (password.length < 6) {
-      toast.error("Password must be at least 6 characters");
-      return;
-    }
-
     setSubmitting(true);
     try {
-      const ok = isRegister
-        ? await register(name, email, password)
-        : await login(email, password);
+      const ok = isRegister ? await register(name, email) : await login(email);
 
       if (ok) {
         navigate("/dashboard", { replace: true });
@@ -49,7 +40,7 @@ export default function Login({ mode }: LoginProps) {
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
           {isRegister
             ? "Sign up to start auditing pages and tracking keywords."
-            : "Enter your credentials to access your account."}
+            : "Enter your email to access your account."}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -87,24 +78,6 @@ export default function Login({ mode }: LoginProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-600 dark:focus:border-teal-400"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
               className="mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-600 dark:focus:border-teal-400"
             />
           </div>

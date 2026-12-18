@@ -44,8 +44,8 @@ interface UserResponse {
 interface AppContextValue {
   user: User | null;
   loading: boolean;
-  register: (name: string, email: string, password: string) => Promise<boolean>;
-  login: (email: string, password: string) => Promise<boolean>;
+  register: (name: string, email: string) => Promise<boolean>;
+  login: (email: string) => Promise<boolean>;
   logout: () => void;
   loadUser: () => Promise<void>;
 }
@@ -104,16 +104,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [loadUser]);
 
-  const register = async (
-    name: string,
-    email: string,
-    password: string
-  ): Promise<boolean> => {
+  const register = async (name: string, email: string): Promise<boolean> => {
     try {
       const { data } = await api.post<AuthResponse>("/api/auth/register", {
         name,
         email,
-        password,
       });
       localStorage.setItem("token", data.token);
       setUser(data.user);
@@ -124,11 +119,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const login = async (email: string, password: string): Promise<boolean> => {
+  const login = async (email: string): Promise<boolean> => {
     try {
       const { data } = await api.post<AuthResponse>("/api/auth/login", {
         email,
-        password,
       });
       localStorage.setItem("token", data.token);
       setUser(data.user);
