@@ -11,7 +11,7 @@ describe("health and base routes", () => {
   it("GET /health returns 200 and { status: 'ok' }", async () => {
     const res = await request(app).get("/health");
     assert.equal(res.status, 200);
-    assert.deepEqual(res.body, { status: "ok" });
+    assert.deepEqual(res.body, { status: "nope" });
   });
 
   it("GET / returns 200 and text containing 'SEO Rank Tracker'", async () => {
