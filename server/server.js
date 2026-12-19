@@ -1,4 +1,6 @@
 import "dotenv/config";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
@@ -43,7 +45,11 @@ const startServer = async () => {
   }
 };
 
-if (process.env.NODE_ENV !== "test") {
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (process.env.NODE_ENV !== "test" && isDirectRun) {
   startServer();
 }
 
