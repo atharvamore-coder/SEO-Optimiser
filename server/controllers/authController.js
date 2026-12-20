@@ -1,4 +1,3 @@
-import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
@@ -7,23 +6,28 @@ const signToken = (userId) =>
 
 export const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body || {};
+    const { name, email } = req.body || {};
 
     if (
       typeof name !== "string" ||
       !name.trim() ||
       typeof email !== "string" ||
-      !email.trim() ||
-      typeof password !== "string" ||
-      password.length < 6
+      !email.trim()
     ) {
       return res.status(400).json({
         success: false,
-        message: "Name, email, and password (min 6 characters) are required",
+        message: "Name and email are required",
       });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid email is required",
+      });
+    }
+
     const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
       return res.status(409).json({
@@ -32,16 +36,10 @@ export const register = async (req, res) => {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const createdUser = await User.create({
+    const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
-      password: hashedPassword,
     });
-
-    // Convert to plain object and strip password hash before sending response
-    const user = createdUser.toObject();
-    delete user.password;
 
     const token = signToken(user._id.toString());
 
@@ -66,37 +64,24 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body || {};
+    const { email } = req.body || {};
 
-    if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
-      return res.status(401).json({
+    if (typeof email !== "string" || !email.trim()) {
+      return res.status(400).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Email is required",
       });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    const foundUser = await User.findOne({ email: normalizedEmail }).select(
-      "+password"
-    );
+    const user = await User.findOne({ email: normalizedEmail });
 
-    if (!foundUser) {
+    if (!user) {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Invalid email",
       });
     }
-
-    const isMatch = await bcrypt.compare(password, foundUser.password);
-    if (!isMatch) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid email or password",
-      });
-    }
-
-    const user = foundUser.toObject();
-    delete user.password;
 
     const token = signToken(user._id.toString());
 
