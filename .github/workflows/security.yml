@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
@@ -67,7 +67,7 @@ jobs:
             build_args: "--build-arg VITE_BACKEND_URL=http://localhost:5000"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build ${{ matrix.name }} image
         run: docker build ${{ matrix.build_args }} -t "${{ matrix.tag }}" "${{ matrix.context }}"
