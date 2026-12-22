@@ -1,0 +1,86 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+env:
+  # Report-only for now. Change to "true" once existing findings are resolved.
+  FAIL_ON_FINDINGS: "false"
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix server
+          npm ci --prefix worker
+          npm ci --prefix client
+
+      - name: Audit production dependencies
+        continue-on-error: ${{ env.FAIL_ON_FINDINGS != 'true' }}
+        run: |
+          status=0
+          echo "=== server ==="
+          npm audit --prefix server --omit=dev --audit-level=high || status=1
+          echo "=== worker ==="
+          npm audit --prefix worker --omit=dev --audit-level=high || status=1
+          echo "=== client ==="
+          npm audit --prefix client --omit=dev --audit-level=high || status=1
+          exit "$status"
+
+  image-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: server
+            context: server
+            tag: seo-rank-tracker-server:scan
+            build_args: ""
+          - name: worker
+            context: worker
+            tag: seo-rank-tracker-worker:scan
+            build_args: ""
+          - name: client
+            context: client
+            tag: seo-rank-tracker-client:scan
+            build_args: "--build-arg VITE_BACKEND_URL=http://localhost:5000"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ${{ matrix.name }} image
+        run: docker build ${{ matrix.build_args }} -t "${{ matrix.tag }}" "${{ matrix.context }}"
+
+      # Pinned to aquasecurity/trivy-action@v0.35.0 with Trivy v0.69.3 as the
+      # known-safe versions following the March 2026 Trivy supply chain attack.
+      # Change exit-code from "0" to "1" once image findings are clean.
+      - name: Scan ${{ matrix.name }} image with Trivy
+        uses: aquasecurity/trivy-action@v0.35.0
+        with:
+          image-ref: ${{ matrix.tag }}
+          version: v0.69.3
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: "0"

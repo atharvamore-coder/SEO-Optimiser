@@ -4,20 +4,14 @@ import Loading from "./components/Loading";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useApp } from "./context/AppContext";
+import Analyze from "./pages/Analyze";
+import Dashboard from "./pages/Dashboard";
+import History from "./pages/History";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
-
-function DashboardPlaceholder() {
-  return (
-    <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <div className="rounded-lg border border-stone-200 bg-white p-8 dark:border-stone-800 dark:bg-stone-900">
-        <p className="text-sm text-stone-700 dark:text-stone-300">
-          Dashboard coming in a later phase
-        </p>
-      </div>
-    </main>
-  );
-}
+import RankTrackerDetail from "./pages/RankTrackerDetail";
+import RankTrackerList from "./pages/RankTrackerList";
+import Report from "./pages/Report";
 
 function GuestRoute({ mode }: { mode: "login" | "register" }) {
   const { user, loading } = useApp();
@@ -43,7 +37,12 @@ export default function App() {
         <Route path="/login" element={<GuestRoute mode="login" />} />
         <Route path="/register" element={<GuestRoute mode="register" />} />
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<DashboardPlaceholder />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/analyze" element={<Analyze />} />
+          <Route path="/report/:id" element={<Report />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/rank-tracker" element={<RankTrackerList />} />
+          <Route path="/rank-tracker/:id" element={<RankTrackerDetail />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

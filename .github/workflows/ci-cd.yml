@@ -24,6 +24,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check copies are in sync
+        working-directory: .
+        run: bash scripts/check-sync.sh
+
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -35,6 +39,29 @@ jobs:
         run: npm ci
 
       - name: Run server tests
+        run: npm test
+
+  worker-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run worker tests
         run: npm test
 
   client-build:
@@ -63,11 +90,11 @@ jobs:
         run: npm run build
 
   docker-smoke:
-    needs: [server-tests, client-build]
+    needs: [server-tests, worker-tests, client-build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      JWT_SECRET: ci-only-not-a-real-secret
+      JWT_SECRET: ci-only-placeholder-0123456789-abcdefghijklmnop
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -91,3 +118,54 @@ jobs:
       - name: Tear down Compose stack
         if: always()
         run: docker compose down -v
+
+  publish:
+    needs: [docker-smoke]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute image metadata
+        id: meta
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          echo "owner=${OWNER}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
+        run: echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build, tag, and push images
+        env:
+          OWNER: ${{ steps.meta.outputs.owner }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          for name in server worker client; do
+            BUILD_ARGS=""
+            if [ "$name" = "client" ]; then
+              BUILD_ARGS="--build-arg VITE_BACKEND_URL=http://localhost:5000"
+            fi
+            IMAGE="ghcr.io/${OWNER}/seo-rank-tracker-${name}"
+            docker build $BUILD_ARGS \
+              --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+              -t "${IMAGE}:sha-${SHORT_SHA}" \
+              -t "${IMAGE}:latest" \
+              "$name"
+            docker push "${IMAGE}:sha-${SHORT_SHA}"
+            docker push "${IMAGE}:latest"
+          done
+
+      - name: Log out of GHCR
+        if: always()
+        run: docker logout ghcr.io

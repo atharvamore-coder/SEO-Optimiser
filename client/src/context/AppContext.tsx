@@ -30,6 +30,84 @@ export interface User {
   lastAnalysisDate?: string | null;
 }
 
+export type AnalysisStatus =
+  | "pending"
+  | "scraping"
+  | "analyzing"
+  | "completed"
+  | "failed";
+
+export interface Issue {
+  severity: "critical" | "warning" | "info";
+  category: string;
+  title: string;
+  description: string;
+  fix: string;
+}
+
+export interface Analysis {
+  _id: string;
+  userId?: string;
+  url: string;
+  overallScore: number;
+  categories: {
+    technical: number;
+    content: number;
+    onPage: number;
+    performance: number;
+  };
+  metadata?: {
+    title: string;
+    description: string;
+    canonical: string;
+    robots: string;
+    language: string;
+    viewport: string;
+    charset: string;
+    openGraph: {
+      title: string;
+      description: string;
+      image: string;
+      url: string;
+      type: string;
+    };
+    twitter: {
+      card: string;
+      title: string;
+      description: string;
+      image: string;
+    };
+  };
+  headings?: {
+    h1: string[];
+    h2: string[];
+    h3: string[];
+  };
+  links?: {
+    internal: number;
+    external: number;
+    total: number;
+  };
+  images?: {
+    total: number;
+    withAlt: number;
+    withoutAlt: number;
+  };
+  keywords?: Array<{
+    word: string;
+    count: number;
+    density: number;
+  }>;
+  issues?: Issue[];
+  loadTime?: number;
+  pageSize?: number;
+  wordCount?: number;
+  status: AnalysisStatus;
+  error?: string | null;
+  createdAt: string;
+  updatedAt?: string;
+}
+
 interface AuthResponse {
   success: boolean;
   token: string;

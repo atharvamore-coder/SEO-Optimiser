@@ -39,13 +39,27 @@ export default function Navbar() {
           </button>
 
           {user ? (
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="rounded-md bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-stone-950 dark:hover:bg-teal-400"
-            >
-              Log out
-            </button>
+            <>
+              <NavLink to="/dashboard" className={navLinkClass}>
+                Dashboard
+              </NavLink>
+              <NavLink to="/analyze" className={navLinkClass}>
+                Analyze
+              </NavLink>
+              <NavLink to="/history" className={navLinkClass}>
+                History
+              </NavLink>
+              <NavLink to="/rank-tracker" className={navLinkClass}>
+                Rank tracker
+              </NavLink>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-md bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-stone-950 dark:hover:bg-teal-400"
+              >
+                Log out
+              </button>
+            </>
           ) : (
             <>
               <NavLink to="/login" className={navLinkClass}>

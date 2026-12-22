@@ -11,6 +11,19 @@ services:
       retries: 5
       start_period: 20s
 
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   server:
     build: ./server
     restart: unless-stopped
@@ -19,9 +32,45 @@ services:
     environment:
       PORT: 5000
       MONGODB_URI: mongodb://mongo:27017/seo-rank-tracker
-      JWT_SECRET: ${JWT_SECRET:-changeme}
+      JWT_SECRET: ${JWT_SECRET:-b30fe91ebc0ea635811c56f277e1250cde98f63831e39ed38269982b92c5047b}
+      REDIS_URL: redis://redis:6379
+      SERPAPI_KEY: ${SERPAPI_KEY:-}
+      RANK_COUNTRY: ${RANK_COUNTRY:-in}
+      RANK_LANGUAGE: ${RANK_LANGUAGE:-en}
+      RANK_PAGES: ${RANK_PAGES:-2}
+      RANK_LIVE_DAILY_CAP: ${RANK_LIVE_DAILY_CAP:-8}
+      RANK_CACHE_HOURS: ${RANK_CACHE_HOURS:-24}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
     depends_on:
       mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: ./worker
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/seo-rank-tracker
+      REDIS_URL: redis://redis:6379
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
   client:
@@ -37,3 +86,4 @@ services:
 
 volumes:
   mongo_data:
+  redis_data:
