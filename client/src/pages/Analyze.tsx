@@ -123,11 +123,11 @@ export default function Analyze() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-      <div className="rounded-lg border border-stone-200 bg-white p-6 sm:p-8 dark:border-stone-800 dark:bg-stone-900">
-        <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100">
+      <div className="rounded-lg border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
           Analyze a page
         </h1>
-        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           Enter a public web page URL to inspect its SEO metadata, content,
           links, images, and technical signals.
         </p>
@@ -136,7 +136,7 @@ export default function Analyze() {
           <div>
             <label
               htmlFor="url"
-              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
               Page URL
             </label>
@@ -148,22 +148,22 @@ export default function Analyze() {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://example.com"
-              className="mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none disabled:opacity-60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-600 dark:focus:border-teal-400"
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:border-teal-400 dark:focus-visible:ring-teal-400/30"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-500 dark:text-stone-950 dark:hover:bg-teal-400"
+            className="w-full rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400 dark:focus-visible:ring-teal-400"
           >
             {submitting ? "Analyzing..." : "Start analysis"}
           </button>
         </form>
 
         {submitting && activeStep > 0 ? (
-          <div className="mt-8 border-t border-stone-200 pt-6 dark:border-stone-800">
-            <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+          <div className="mt-8 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Progress
             </h2>
             <ol className="mt-4 space-y-3">
@@ -177,10 +177,10 @@ export default function Analyze() {
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${
                         isDone
-                          ? "border-teal-600 bg-teal-600 text-white dark:border-teal-400 dark:bg-teal-400 dark:text-stone-950"
+                          ? "border-teal-600 bg-teal-600 text-white dark:border-teal-400 dark:bg-teal-400 dark:text-zinc-950"
                           : isCurrent
                             ? "border-teal-600 text-teal-700 dark:border-teal-400 dark:text-teal-400"
-                            : "border-stone-300 text-stone-500 dark:border-stone-700 dark:text-stone-500"
+                            : "border-zinc-300 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400"
                       }`}
                     >
                       {stepNumber}
@@ -188,8 +188,8 @@ export default function Analyze() {
                     <span
                       className={
                         isDone || isCurrent
-                          ? "font-medium text-stone-900 dark:text-stone-100"
-                          : "text-stone-500 dark:text-stone-500"
+                          ? "font-medium text-zinc-900 dark:text-zinc-100"
+                          : "text-zinc-600 dark:text-zinc-400"
                       }
                     >
                       {label}
