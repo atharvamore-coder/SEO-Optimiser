@@ -177,12 +177,12 @@ export default function RankTrackerList() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-      <div className="rounded-lg border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
-        <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100">
+    <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
+      <div className="rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
           Rank tracker
         </h1>
-        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           Track a keyword and domain pair to inspect its ranking position and
           competitor landscape.
         </p>
@@ -194,7 +194,7 @@ export default function RankTrackerList() {
           <div>
             <label
               htmlFor="keyword"
-              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
               Keyword
             </label>
@@ -206,14 +206,14 @@ export default function RankTrackerList() {
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               placeholder="technical seo audit"
-              className="mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none disabled:opacity-60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-600 dark:focus:border-teal-400"
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:border-teal-400 dark:focus-visible:ring-teal-400/30"
             />
           </div>
 
           <div>
             <label
               htmlFor="targetDomain"
-              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
               Your domain
             </label>
@@ -225,14 +225,14 @@ export default function RankTrackerList() {
               value={targetDomain}
               onChange={(e) => setTargetDomain(e.target.value)}
               placeholder="example.com"
-              className="mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none disabled:opacity-60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-600 dark:focus:border-teal-400"
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:border-teal-400 dark:focus-visible:ring-teal-400/30"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-teal-600 px-5 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-500 dark:text-stone-950 dark:hover:bg-teal-400"
+            className="rounded-md bg-teal-600 px-5 py-2 text-sm font-medium text-white hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400 dark:focus-visible:ring-teal-400"
           >
             {submitting ? "Tracking..." : "Track"}
           </button>
@@ -243,27 +243,27 @@ export default function RankTrackerList() {
         {loading ? (
           <Loading label="Loading tracked keywords..." />
         ) : items.length === 0 ? (
-          <div className="rounded-lg border border-stone-200 bg-white p-8 text-center dark:border-stone-800 dark:bg-stone-900">
-            <p className="text-sm text-stone-600 dark:text-stone-400">
+          <div className="rounded-lg border border-zinc-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               No keywords tracked yet. Add a keyword and domain above to get
               started.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-stone-200 overflow-hidden rounded-lg border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900">
+          <div className="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
             {items.map((item) => (
               <div
                 key={item._id}
-                className="flex items-center gap-4 hover:bg-stone-50 dark:hover:bg-stone-800/50"
+                className="flex flex-wrap items-center gap-2 hover:bg-zinc-50 sm:flex-nowrap sm:gap-4 dark:hover:bg-zinc-800/50"
               >
                 <Link
                   to={`/rank-tracker/${item._id}`}
-                  className="grid flex-1 grid-cols-1 gap-2 px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600 sm:grid-cols-[1.5fr_1.2fr_2fr_auto] sm:items-center dark:focus-visible:ring-teal-400"
+                  className="grid min-w-0 flex-1 grid-cols-1 gap-2 px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600 sm:grid-cols-[1.5fr_1.2fr_2fr_auto] sm:items-center dark:focus-visible:ring-teal-400"
                 >
-                  <span className="truncate font-medium text-stone-900 dark:text-stone-100">
+                  <span className="truncate font-medium text-zinc-900 dark:text-zinc-100">
                     {item.keyword}
                   </span>
-                  <span className="truncate text-sm text-stone-600 dark:text-stone-400">
+                  <span className="truncate text-sm text-zinc-600 dark:text-zinc-400">
                     {item.targetDomain}
                   </span>
                   <span className="flex flex-wrap items-center gap-2">
@@ -277,17 +277,17 @@ export default function RankTrackerList() {
                       fallbackReason={item.fallbackReason}
                     />
                   </span>
-                  <span className="text-xs text-stone-500 dark:text-stone-400">
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400">
                     {formatDate(item.lastChecked)}
                   </span>
                 </Link>
 
-                <div className="pr-4">
+                <div className="px-4 pb-3 sm:py-0 sm:pl-0">
                   <button
                     type="button"
                     disabled={deletingId === item._id}
                     onClick={() => void handleDelete(item._id)}
-                    className="rounded-md px-2.5 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-950/50"
+                    className="rounded-md px-2.5 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-950/50 dark:focus-visible:ring-red-400"
                   >
                     {deletingId === item._id ? "Deleting..." : "Delete"}
                   </button>

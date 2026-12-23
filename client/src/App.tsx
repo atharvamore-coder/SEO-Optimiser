@@ -29,8 +29,14 @@ function GuestRoute({ mode }: { mode: "login" | "register" }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <Toaster position="top-right" />
+    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          className:
+            "!bg-white !text-zinc-900 !border !border-zinc-200 dark:!bg-zinc-900 dark:!text-zinc-100 dark:!border-zinc-800",
+        }}
+      />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

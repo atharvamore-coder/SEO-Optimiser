@@ -69,7 +69,7 @@ export default function RankTrackerDetail() {
   if (notFound || errorMessage || !record) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <div className="rounded-lg border border-stone-200 bg-white p-8 dark:border-stone-800 dark:bg-stone-900">
+        <div className="rounded-lg border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
           <p className="text-sm text-red-700 dark:text-red-400">
             {notFound
               ? "Tracked keyword not found."
@@ -77,7 +77,7 @@ export default function RankTrackerDetail() {
           </p>
           <Link
             to="/rank-tracker"
-            className="mt-4 inline-block text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+            className="mt-4 inline-block rounded-sm text-sm font-medium text-teal-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-teal-400 dark:focus-visible:ring-teal-400"
           >
             Back to Rank tracker
           </Link>
@@ -119,17 +119,17 @@ export default function RankTrackerDetail() {
   rows.sort((a, b) => a.position - b.position);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Link
             to="/rank-tracker"
-            className="text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+            className="rounded-sm text-sm font-medium text-teal-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-teal-400 dark:focus-visible:ring-teal-400"
           >
             Back to Rank tracker
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100">
+            <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
               {record.keyword}
             </h1>
             <DataSourceBadge
@@ -137,16 +137,16 @@ export default function RankTrackerDetail() {
               fallbackReason={record.fallbackReason}
             />
           </div>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Domain: {record.targetDomain}
           </p>
-          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
             Last checked: {new Date(record.lastChecked).toLocaleString()}
           </p>
         </div>
 
-        <div className="rounded-lg border border-stone-200 bg-white px-6 py-4 text-center dark:border-stone-800 dark:bg-stone-900">
-          <p className="text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-stone-400">
+        <div className="rounded-lg border border-zinc-200 bg-white px-6 py-4 text-center dark:border-zinc-800 dark:bg-zinc-900">
+          <p className="text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
             Your position
           </p>
           <p className="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">
@@ -157,9 +157,9 @@ export default function RankTrackerDetail() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+      <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-xs uppercase text-stone-600 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
+          <thead className="border-b border-zinc-200 bg-zinc-50 text-xs uppercase text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
             <tr>
               <th className="px-4 py-3">Position</th>
               <th className="px-4 py-3">Domain</th>
@@ -167,29 +167,29 @@ export default function RankTrackerDetail() {
               <th className="px-4 py-3">Snippet</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {rows.map((row) => (
               <tr
                 key={`${row.position}-${row.domain}`}
                 className={
                   row.isTarget
                     ? "bg-teal-50 dark:bg-teal-950/60"
-                    : "bg-white dark:bg-stone-900"
+                    : "bg-white dark:bg-zinc-900"
                 }
               >
-                <td className="px-4 py-3 font-semibold text-stone-900 dark:text-stone-100">
+                <td className="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">
                   #{row.position}
                 </td>
-                <td className="px-4 py-3 font-medium text-stone-800 dark:text-stone-200">
+                <td className="px-4 py-3 font-medium text-zinc-800 dark:text-zinc-200">
                   {row.domain}
                 </td>
-                <td className="px-4 py-3 text-stone-800 dark:text-stone-200">
+                <td className="px-4 py-3 text-zinc-800 dark:text-zinc-200">
                   {row.url && row.isTarget ? (
                     <a
                       href={row.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-teal-700 hover:underline dark:text-teal-400"
+                      className="font-medium text-teal-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-teal-400 dark:focus-visible:ring-teal-400"
                     >
                       {row.title}
                     </a>
@@ -197,7 +197,7 @@ export default function RankTrackerDetail() {
                     row.title
                   )}
                 </td>
-                <td className="px-4 py-3 text-stone-600 dark:text-stone-400">
+                <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">
                   {row.snippet}
                 </td>
               </tr>
