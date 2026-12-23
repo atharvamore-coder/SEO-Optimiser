@@ -22,7 +22,7 @@ jobs:
         working-directory: server
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check copies are in sync
         working-directory: .
@@ -49,7 +49,7 @@ jobs:
         working-directory: worker
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
@@ -74,7 +74,7 @@ jobs:
       VITE_BACKEND_URL: http://localhost:5000
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
@@ -97,7 +97,7 @@ jobs:
       JWT_SECRET: ci-only-placeholder-0123456789-abcdefghijklmnop
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build Docker images
         run: docker compose build
@@ -129,7 +129,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Compute image metadata
         id: meta
