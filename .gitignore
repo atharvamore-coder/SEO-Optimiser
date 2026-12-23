@@ -18,3 +18,7 @@ coverage/
 
 # Logs
 *.log
+.env
+client/.env
+server/.env
+worker/.env
