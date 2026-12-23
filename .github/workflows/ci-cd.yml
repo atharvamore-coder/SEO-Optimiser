@@ -135,8 +135,11 @@ jobs:
         id: meta
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
+          REPOSITORY_NAME="${REPOSITORY_NAME,,}"
           SHORT_SHA="${GITHUB_SHA:0:7}"
           echo "owner=${OWNER}" >> "$GITHUB_OUTPUT"
+          echo "repository_name=${REPOSITORY_NAME}" >> "$GITHUB_OUTPUT"
           echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
 
       - name: Log in to GHCR
@@ -148,6 +151,7 @@ jobs:
       - name: Build, tag, and push images
         env:
           OWNER: ${{ steps.meta.outputs.owner }}
+          REPOSITORY_NAME: ${{ steps.meta.outputs.repository_name }}
           SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
@@ -156,7 +160,7 @@ jobs:
             if [ "$name" = "client" ]; then
               BUILD_ARGS="--build-arg VITE_BACKEND_URL=http://localhost:5000"
             fi
-            IMAGE="ghcr.io/${OWNER}/seo-rank-tracker-${name}"
+            IMAGE="ghcr.io/${OWNER}/${REPOSITORY_NAME}-${name}"
             docker build $BUILD_ARGS \
               --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
               -t "${IMAGE}:sha-${SHORT_SHA}" \
