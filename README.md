@@ -176,7 +176,7 @@ Tests run with Node's built-in test runner (`node --test`) and require no runnin
 
 ## CI/CD
 
-GitHub Actions defines two workflows under `.github/workflows/`: `ci-cd.yml` runs on pushes and pull requests to `main`, and `security.yml` runs on pushes, pull requests to `main`, and a weekly cron schedule (`0 3 * * 1`). When `docker-smoke` succeeds on a push to `main`, the `publish` job in `ci-cd.yml` builds and pushes `server`, `worker`, and `client` images tagged `sha-<short>` and `latest` to GitHub Container Registry (`ghcr.io`).
+GitHub Actions defines two workflows under `.github/workflows/`: `ci-cd.yml` runs on pushes and pull requests to `main`, and `security.yml` runs on pushes, pull requests to `main`, and a weekly cron schedule (`0 3 * * 1`). When `docker-smoke` succeeds on a push to `main`, the `publish` job in `ci-cd.yml` builds and pushes `server`, `worker`, and `client` images to GitHub Container Registry (`ghcr.io`) as `ghcr.io/<owner>/<repository>-<service>`, tagged `sha-<short>` and `latest` (for example, `ghcr.io/atharvamore-coder/seo-optimiser-server`).
 
 | Workflow | Job | Trigger | What it proves |
 | --- | --- | --- | --- |
@@ -184,7 +184,7 @@ GitHub Actions defines two workflows under `.github/workflows/`: `ci-cd.yml` run
 | `ci-cd.yml` | `worker-tests` | push/PR to `main` | Worker installs on Node 22 and `worker` tests pass |
 | `ci-cd.yml` | `client-build` | push/PR to `main` | Client installs on Node 22, passes `tsc --noEmit`, and compiles the Vite bundle |
 | `ci-cd.yml` | `docker-smoke` | push/PR to `main` (needs above 3) | Compose stack builds, starts to healthy status with MongoDB/Redis, and serves `:5000/health` and `:3000/` |
-| `ci-cd.yml` | `publish` | push to `main` only (needs `docker-smoke`) | Builds, labels, and pushes `server`, `worker`, and `client` images to `ghcr.io` using `GITHUB_TOKEN` |
+| `ci-cd.yml` | `publish` | push to `main` only (needs `docker-smoke`) | Builds, labels, and pushes repository-named `server`, `worker`, and `client` images to `ghcr.io` using `GITHUB_TOKEN` |
 | `security.yml` | `npm-audit` | push/PR to `main`, weekly cron | Runs `npm audit --omit=dev --audit-level=high` across `server`, `worker`, and `client` (currently report-only) |
 | `security.yml` | `image-scan` | push/PR to `main`, weekly cron | Builds all three images and scans `HIGH,CRITICAL` fixable vulnerabilities with Trivy (currently `exit-code: "0"`) |
 
