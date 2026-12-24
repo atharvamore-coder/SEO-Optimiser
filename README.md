@@ -221,8 +221,15 @@ Note on authentication: account login currently uses email only with no password
 - **Local `docker-compose.yml` fallback secret:** `docker-compose.yml` currently defines a non-empty fallback value for `JWT_SECRET`; override it in `.env` and remove any hardcoded fallback before publishing or deploying.
 
 ## Screenshots
+Dashboard:
+<img width="1507" height="656" alt="image" src="https://github.com/user-attachments/assets/de39311b-7ab6-425d-af23-893f954d488a" />
+<img width="1446" height="816" alt="image" src="https://github.com/user-attachments/assets/4bfe2d42-bfaa-440a-b61a-84ac4fbac879" />
+History Analysis Page:
+<img width="1511" height="1053" alt="image" src="https://github.com/user-attachments/assets/ee505eb4-c031-498b-833d-24f47af4989e" />
+Rank Tracker:
+<img width="1428" height="973" alt="image" src="https://github.com/user-attachments/assets/292bae8f-756b-4a96-a287-0b9eb6dee7dd" />
+<img width="1453" height="1078" alt="image" src="https://github.com/user-attachments/assets/13ff1378-ec86-4613-ab24-b06243092c38" />
 
-TODO(owner): add screenshots of the dashboard, a report and the rank tracker
 
 ## Project structure
 
